@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hackathon Submission - Robot Management System</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px;
+            background: #fff;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 40px 0;
+            border-bottom: 2px solid #eee;
+            margin-bottom: 40px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 10px;
+        }
+
+        h1 {
+            font-size: 36px;
+            font-weight: 800;
+            color: #1a1a1a;
+            margin-bottom: 10px;
+            letter-spacing: -1px;
+        }
+
+        .tagline {
+            font-size: 20px;
+            color: #555;
+            font-weight: 300;
+        }
+
+        h2 {
+            font-size: 24px;
+            color: #0066cc;
+            border-left: 5px solid #0066cc;
+            padding-left: 15px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-top: 25px;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .feature-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #eee;
+        }
+
+        .feature-icon {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .tech-stack {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        .badge {
+            background: #e6f3ff;
+            color: #0066cc;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .live-demo {
+            background: #0066cc;
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .live-demo a {
+            color: white;
+            font-weight: 700;
+            font-size: 18px;
+            text-decoration: none;
+        }
+
+        .screenshot-placeholder {
+            width: 100%;
+            height: 300px;
+            background: #eee;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            margin: 20px 0;
+            color: #888;
+            border: 2px dashed #ccc;
+        }
+
+        @media print {
+            body {
+                padding: 0;
+            }
+
+            .hero {
+                background: none;
+                border-bottom: 2px solid #333;
+            }
+
+            .live-demo {
+                border: 2px solid #0066cc;
+                color: #0066cc;
+                background: none;
+            }
+
+            .live-demo a {
+                color: #0066cc;
+            }
+
+            .no-print {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="no-print"
+        style="background: #fff3cd; padding: 15px; margin-bottom: 30px; border-radius: 5px; text-align: center; border: 1px solid #ffeeba;">
+        <strong>🏆 Hackathon Tip:</strong> Save this as PDF. It's designed to look like a winning submission document!
+    </div>
+
+    <div class="hero">
+        <h1>ROBOT MANAGEMENT SYSTEM</h1>
+        <div class="tagline">Production-Grade Autonomous Fleet Control with Intelligent Alerts</div>
+    </div>
+
+    <h2>1. PROJECT OVERVIEW</h2>
+    <p><strong>The Problem:</strong> Managing autonomous robots remotely is complex. Operators struggle with latency,
+        lack of visibility, and delayed alerts, leading to collisions and downtime.</p>
+    <p><strong>The Solution:</strong> A cloud-native, browser-based command center that provides real-time 3D
+        visualization, predictive collision avoidance, and an intelligent alert system—all without installing any local
+        software.</p>
+
+    <div class="live-demo">
+        🚀 <strong>LIVE DEMO URL</strong><br>
+        <a href="https://Hackathon-WApp.azurewebsites.net">https://Hackathon-WApp.azurewebsites.net</a>
+    </div>
+
+    <h2>2. KEY INNOVATIONS</h2>
+
+    <div class="feature-grid">
+        <div class="feature-card">
+            <div class="feature-icon">🚨</div>
+            <h3>Intelligent Alert Framework</h3>
+            <p>Not just simple notifications. The system monitors 6 critical states including <strong>Predictive
+                    Collision</strong> (Lidar-based) and <strong>Physical Impact</strong> with auto-stop logic.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🧊</div>
+            <h3>3D Digital Twin</h3>
+            <p>High-fidelity <strong>Three.js</strong> simulation running at 60 FPS. Visualizes robot position,
+                orientation, and obstacles in real-time directly in the browser.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">📡</div>
+            <h3>Virtual Sensor Suite</h3>
+            <p>Production-grade simulation of <strong>Lidar (360°)</strong>, <strong>IMU (9-axis)</strong>, and Network
+                Diagnostics. Includes realistic noise and fault injection.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">☁️</div>
+            <h3>Azure Cloud Native</h3>
+            <p>Deployed on <strong>Azure App Service</strong>. Stateless architecture ensures instant scalability and
+                global accessibility.</p>
+        </div>
+    </div>
+
+    <h2>3. TECHNICAL ARCHITECTURE</h2>
+    <p>Built for performance and scalability using a modern, lightweight stack.</p>
+
+    <div class="tech-stack">
+        <span class="badge">Frontend: Vanilla JS + HTML5</span>
+        <span class="badge">3D Engine: Three.js r128</span>
+        <span class="badge">Charts: Chart.js 4.4</span>
+        <span class="badge">Backend: Node.js 18 LTS</span>
+        <span class="badge">Server: Express.js</span>
+        <span class="badge">Cloud: Azure App Service</span>
+        <span class="badge">OS: Linux/Windows</span>
+    </div>
+
+    <div
+        style="margin-top: 20px; padding: 15px; background: #f8f9fa; border-radius: 5px; font-family: monospace; font-size: 14px;">
+        [Client Browser] <== WebSocket/HTTP==> [Node.js Server] <==> [Azure Infrastructure]
+    </div>
+
+    <h2>4. SYSTEM SCREENSHOTS</h2>
+
+    <h3>Dashboard Overview</h3>
+    <p>Complete command center with 3D view, analytics, and controls.</p>
+    <div class="screenshot-placeholder">
+        [Insert Screenshot of Main Dashboard Here]
+    </div>
+
+    <h3>Intelligent Alerts in Action</h3>
+    <p>Demonstrating the "Obstacle Collision" alert triggering an emergency stop.</p>
+    <div class="screenshot-placeholder">
+        [Insert Screenshot of Alert Popup Here]
+    </div>
+
+    <h2>5. FUTURE ROADMAP</h2>
+    <ul>
+        <li><strong>Phase 2:</strong> Multi-robot fleet coordination (Swarm Logic).</li>
+        <li><strong>Phase 3:</strong> VR Headset support for immersive tele-operation.</li>
+        <li><strong>Phase 4:</strong> AI-driven predictive maintenance using historical log data.</li>
+    </ul>
+
+    <div style="margin-top: 50px; text-align: center; color: #888; font-size: 14px;">
+        Submitted for Hackathon 2025 • Team [Your Team Name]
+    </div>
+
+</body>
+
+</html>

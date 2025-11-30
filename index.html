@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Production-Grade Robot Management System</title>
+    <meta name="description"
+        content="Advanced cloud-based robot management platform with analytics, sensors, diagnostics, and intelligent alerts">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .component-status-item,
+        .failure-log-item {
+            padding: 0.5rem;
+            margin-bottom: 0.5rem;
+            background: rgba(10, 14, 26, 0.5);
+            border-radius: 4px;
+            border: 1px solid var(--color-border);
+        }
+
+        .component-status-item.failed {
+            border-color: var(--color-accent-danger);
+        }
+
+        .status-badge {
+            font-size: 0.75rem;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            margin-left: 0.5rem;
+        }
+
+        .status-badge.working {
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--color-accent-success);
+        }
+
+        .status-badge.failed {
+            background: rgba(239, 68, 68, 0.2);
+            color: var(--color-accent-danger);
+        }
+
+        .btn-mini {
+            padding: 0.25rem 0.5rem;
+            font-size: 0.75rem;
+            background: var(--color-accent-primary);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-mini:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div>
+                <h1>🤖 Remote Robot Management - Production Grade</h1>
+                <p style="margin: 0; color: var(--color-text-muted);">Advanced Sensor Suite, AI Analytics & Intelligent
+                    Alerts</p>
+            </div>
+            <div class="connection-status">
+                <div class="status-indicator"></div>
+                <span class="status-text">Connected</span>
+            </div>
+        </header>
+
+        <!-- Main Dashboard -->
+        <div class="dashboard-grid">
+            <!-- 3D Robot Viewport -->
+            <div class="card robot-viewport">
+                <div class="card-header">
+                    <h3 class="card-title">Virtual Robot - 3D View</h3>
+                    <span class="card-icon">🎮</span>
+                </div>
+                <canvas id="robotCanvas"></canvas>
+                <div style="margin-top: 1rem; display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                    <button class="btn" id="resetView">Reset View</button>
+                    <button class="btn" id="topView">Top View</button>
+                    <button class="btn" id="sideView">Side View</button>
+                </div>
+            </div>
+
+            <!-- Control Panel -->
+            <div class="card controls-panel">
+                <div class="card-header">
+                    <h3 class="card-title">Tele-Operation Controls</h3>
+                    <span class="card-icon">🕹️</span>
+                </div>
+
+                <!-- Joystick Control -->
+                <div class="control-section">
+                    <h4>Joystick Control</h4>
+                    <div class="joystick-container">
+                        <div class="joystick" id="joystick">
+                            <div class="joystick-stick" id="joystickStick"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Keyboard Controls -->
+                <div class="control-section">
+                    <h4>Keyboard Controls</h4>
+                    <p style="text-align: center; font-size: 0.875rem; margin-bottom: 1rem;">Use WASD keys or buttons
+                        below</p>
+                    <div class="keyboard-controls">
+                        <button class="btn" data-key="w">↑<br>W</button>
+                        <button class="btn" data-key="a">←<br>A</button>
+                        <button class="btn" data-key="s">↓<br>S</button>
+                        <button class="btn" data-key="d">→<br>D</button>
+                    </div>
+                </div>
+
+                <!-- Emergency Controls -->
+                <div class="control-section">
+                    <h4>Emergency Controls</h4>
+                    <button class="btn btn-danger btn-full" id="emergencyStop">⚠️ EMERGENCY STOP</button>
+                </div>
+
+                <!-- Speed Control -->
+                <div class="control-section">
+                    <div class="metric-item">
+                        <span class="metric-label">Speed</span>
+                        <span class="metric-value" id="speedDisplay">0.0 m/s</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Intelligent Alert System -->
+            <div class="card" style="grid-column: span 12;">
+                <div class="card-header">
+                    <h3 class="card-title">
+                        🚨 Intelligent Alert System
+                        <span id="alertCount"
+                            style="display: none; background: var(--color-accent-danger); color: white; padding: 0.25rem 0.5rem; border-radius: 50%; font-size: 0.75rem; margin-left: 0.5rem;">0</span>
+                    </h3>
+                    <div style="display: flex; gap: 0.5rem;">
+                        <button class="btn" onclick="alertSystem.acknowledgeAll()">Acknowledge All</button>
+                        <button class="btn" onclick="alertSystem.exportAlertHistory()">Export History</button>
+                    </div>
+                </div>
+
+                <div id="activeAlertsList" style="max-height: 400px; overflow-y: auto;">
+                    <div
+                        style="color: var(--color-text-muted); font-size: 0.875rem; padding: 1rem; text-align: center;">
+                        Initializing alert system...
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analytics Dashboard -->
+            <div class="card" style="grid-column: span 12;">
+                <div class="card-header">
+                    <h3 class="card-title">📈 Advanced Analytics Dashboard</h3>
+                    <button class="btn" onclick="analytics.exportAnalyticsData()">Export Data</button>
+                </div>
+
+                <div
+                    style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; margin-bottom: 1.5rem;">
+                    <!-- Trend Chart -->
+                    <div style="grid-column: span 2;">
+                        <h4 style="font-size: 0.875rem; margin-bottom: 0.5rem;">Battery & Temperature Trends</h4>
+                        <div style="height: 200px; position: relative;">
+                            <canvas id="trendChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Speed Chart -->
+                    <div>
+                        <h4 style="font-size: 0.875rem; margin-bottom: 0.5rem;">Speed Monitor</h4>
+                        <div style="height: 200px; position: relative;">
+                            <canvas id="speedChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Efficiency Score -->
+                    <div>
+                        <h4 style="font-size: 0.875rem; margin-bottom: 0.5rem;">Efficiency Score</h4>
+                        <div
+                            style="height: 200px; position: relative; display: flex; align-items: center; justify-content: center;">
+                            <canvas id="efficiencyChart"></canvas>
+                            <div id="efficiencyText"
+                                style="position: absolute; font-size: 2rem; font-weight: 700; color: var(--color-accent-success);">
+                                100%</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Performance Metrics -->
+                <div class="metrics-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+                    <div class="metric-item">
+                        <span class="metric-label">Avg Speed</span>
+                        <span class="metric-value" id="avgSpeed">0.00 m/s</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Max Speed</span>
+                        <span class="metric-value" id="maxSpeed">0.00 m/s</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Energy Consumed</span>
+                        <span class="metric-value" id="energyConsumed">0.0%</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Efficiency</span>
+                        <span class="metric-value" id="efficiencyScore">100%</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Predicted Battery Life</span>
+                        <span class="metric-value" id="predictedLife">-- min</span>
+                    </div>
+                </div>
+
+                <!-- Predictive Maintenance -->
+                <div style="margin-top: 1rem;">
+                    <h4 style="font-size: 0.875rem; margin-bottom: 0.5rem;">🔧 Predictive Maintenance Alerts</h4>
+                    <div id="maintenanceAlerts"></div>
+                </div>
+            </div>
+
+            <!-- Mission Planning -->
+            <div class="card" style="grid-column: span 6;">
+                <div class="card-header">
+                    <h3 class="card-title">🎯 Autonomous Mission Planner</h3>
+                    <span class="card-icon">🤖</span>
+                </div>
+
+                <div style="margin-bottom: 1rem;">
+                    <h4 style="font-size: 0.875rem; margin-bottom: 0.5rem;">Waypoints (Click on path canvas to add)</h4>
+                    <div id="waypointList" style="max-height: 150px; overflow-y: auto;"></div>
+                </div>
+
+                <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem;">
+                    <button class="btn" id="createMission">Create Mission</button>
+                    <button class="btn btn-success" id="executeMission">Execute Mission</button>
+                    <button class="btn btn-danger" id="stopMission">Stop Mission</button>
+                    <button class="btn" id="clearWaypoints">Clear Waypoints</button>
+                </div>
+
+                <div class="metric-item">
+                    <span class="metric-label">Mission Status</span>
+                    <span class="metric-value" id="missionStatus" style="font-size: 0.875rem;">Idle</span>
+                </div>
+            </div>
+
+            <!-- Obstacle Detection -->
+            <div class="card" style="grid-column: span 6;">
+                <div class="card-header">
+                    <h3 class="card-title">🚧 Obstacle Detection & Avoidance</h3>
+                    <span class="card-icon">⚠️</span>
+                </div>
+
+                <div class="metrics-grid" style="margin-bottom: 1rem;">
+                    <div class="metric-item">
+                        <span class="metric-label">Obstacles Detected</span>
+                        <span class="metric-value" id="obstacleCount">0</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Closest Obstacle</span>
+                        <span class="metric-value" id="closestObstacle">-- m</span>
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 1rem;">
+                    <button class="btn" id="addObstacle">Add Random Obstacle</button>
+                    <button class="btn btn-success" id="toggleCollision">✓ Collision Avoidance ON</button>
+                </div>
+
+                <div>
+                    <h4 style="font-size: 0.875rem; margin-bottom: 0.5rem;">Proximity Alerts</h4>
+                    <div id="proximityAlerts"></div>
+                </div>
+
+                <div style="margin-top: 1rem; max-height: 100px; overflow-y: auto;">
+                    <h4 style="font-size: 0.875rem; margin-bottom: 0.5rem;">Obstacle List</h4>
+                    <div id="obstacleList"></div>
+                </div>
+            </div>
+
+            <!-- IMU Sensor Panel -->
+            <div class="card" style="grid-column: span 6;">
+                <div class="card-header">
+                    <h3 class="card-title">📡 IMU Sensor (9-Axis)</h3>
+                    <button class="btn" onclick="imuSensor.calibrate()">Calibrate</button>
+                </div>
+
+                <h4 style="font-size: 0.875rem; margin-bottom: 0.5rem;">Accelerometer (m/s²)</h4>
+                <div class="metrics-grid" style="margin-bottom: 1rem;">
+                    <div class="metric-item">
+                        <span class="metric-label">X-Axis</span>
+                        <span class="metric-value" id="imuAccelX">0.000</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Y-Axis</span>
+                        <span class="metric-value" id="imuAccelY">0.000</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Z-Axis</span>
+                        <span class="metric-value" id="imuAccelZ">9.810</span>
+                    </div>
+                </div>
+
+                <h4 style="font-size: 0.875rem; margin-bottom: 0.5rem;">Gyroscope (°/s)</h4>
+                <div class="metrics-grid" style="margin-bottom: 1rem;">
+                    <div class="metric-item">
+                        <span class="metric-label">Roll</span>
+                        <span class="metric-value" id="imuGyroRoll">0.00</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Pitch</span>
+                        <span class="metric-value" id="imuGyroPitch">0.00</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Yaw</span>
+                        <span class="metric-value" id="imuGyroYaw">0.00</span>
+                    </div>
+                </div>
+
+                <h4 style="font-size: 0.875rem; margin-bottom: 0.5rem;">Magnetometer</h4>
+                <div class="metrics-grid">
+                    <div class="metric-item">
+                        <span class="metric-label">Heading</span>
+                        <span class="metric-value" id="imuMagHeading">0.0°</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Total Acceleration</span>
+                        <span class="metric-value" id="imuTotalAccel">9.81 m/s²</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lidar Scanner Panel -->
+            <div class="card" style="grid-column: span 6;">
+                <div class="card-header">
+                    <h3 class="card-title">🔍 Lidar Scanner (360°)</h3>
+                    <span class="card-icon">📡</span>
+                </div>
+
+                <canvas id="lidarCanvas"
+                    style="width: 100%; height: 400px; background: rgba(10, 14, 26, 0.8); border-radius: var(--radius-md);"></canvas>
+
+                <div class="metrics-grid" style="margin-top: 1rem;">
+                    <div class="metric-item">
+                        <span class="metric-label">Min Distance</span>
+                        <span class="metric-value" id="lidarMinDist">-- m</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Avg Distance</span>
+                        <span class="metric-value" id="lidarAvgDist">-- m</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Coverage</span>
+                        <span class="metric-value" id="lidarCoverage">---%</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Scan Rate</span>
+                        <span class="metric-value" id="lidarScanRate">-- Hz</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Scan Time</span>
+                        <span class="metric-value" id="lidarScanTime">-- ms</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Path Logging & Visualization -->
+            <div class="card path-viewport">
+                <div class="card-header">
+                    <h3 class="card-title">Path Logging & Tracking</h3>
+                    <span class="card-icon">🗺️</span>
+                </div>
+                <canvas id="pathCanvas"></canvas>
+                <div style="margin-top: 1rem; display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                    <button class="btn" id="clearPath">Clear Path</button>
+                    <button class="btn" id="exportPath">Export Path</button>
+                    <button class="btn btn-success" id="recordPath">▶ Start Recording</button>
+                </div>
+                <div class="metrics-grid" style="margin-top: 1rem;">
+                    <div class="metric-item">
+                        <span class="metric-label">Distance Traveled</span>
+                        <span class="metric-value" id="distanceTraveled">0.0 m</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Waypoints</span>
+                        <span class="metric-value" id="waypointCount">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Health Monitor -->
+            <div class="card health-panel">
+                <div class="card-header">
+                    <h3 class="card-title">Health & Diagnostics</h3>
+                    <span class="card-icon">💚</span>
+                </div>
+
+                <div class="metrics-grid">
+                    <!-- Battery Status -->
+                    <div>
+                        <div class="metric-item">
+                            <span class="metric-label">Battery Level</span>
+                            <span class="metric-value" id="batteryLevel">100%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="batteryProgress" style="width: 100%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Temperature -->
+                    <div class="metric-item">
+                        <span class="metric-label">CPU Temperature</span>
+                        <span class="metric-value" id="temperature">45°C</span>
+                    </div>
+
+                    <!-- Voltage -->
+                    <div class="metric-item">
+                        <span class="metric-label">Voltage</span>
+                        <span class="metric-value" id="voltage">12.4V</span>
+                    </div>
+
+                    <!-- Cycle Counter -->
+                    <div class="metric-item">
+                        <span class="metric-label">Cycle Counter</span>
+                        <span class="metric-value" id="cycleCounter">0</span>
+                    </div>
+
+                    <!-- Uptime -->
+                    <div class="metric-item">
+                        <span class="metric-label">Uptime</span>
+                        <span class="metric-value" id="uptime">00:00:00</span>
+                    </div>
+
+                    <!-- Motor Status -->
+                    <div class="metric-item">
+                        <span class="metric-label">Motor Status</span>
+                        <span class="metric-value" style="color: var(--color-accent-success);" id="motorStatus">✓
+                            Operational</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Network Diagnostics Panel -->
+            <div class="card" style="grid-column: span 6;">
+                <div class="card-header">
+                    <h3 class="card-title">🌐 Network Diagnostics</h3>
+                    <button class="btn" onclick="networkDiagnostics.exportData()">Export</button>
+                </div>
+
+                <div style="margin-bottom: 1rem;">
+                    <div class="metric-item">
+                        <span class="metric-label">Status</span>
+                        <span class="metric-value" id="netStatus"
+                            style="color: var(--color-accent-success);">Online</span>
+                    </div>
+                </div>
+
+                <div class="metrics-grid">
+                    <div class="metric-item">
+                        <span class="metric-label">Latency</span>
+                        <span class="metric-value" id="netLatency">-- ms</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Jitter</span>
+                        <span class="metric-value" id="netJitter">-- ms</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Packet Loss</span>
+                        <span class="metric-value" id="netPacketLoss">--%</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Bandwidth</span>
+                        <span class="metric-value" id="netBandwidth">-- Mbps</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Download</span>
+                        <span class="metric-value" id="netDownload">-- Mbps</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Upload</span>
+                        <span class="metric-value" id="netUpload">-- Mbps</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Connection Quality</span>
+                        <span class="metric-value" id="netQuality">100%</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">API Response</span>
+                        <span class="metric-value" id="netAPIResponse">-- ms</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Component Failure & MTBF Panel -->
+            <div class="card" style="grid-column: span 6;">
+                <div class="card-header">
+                    <h3 class="card-title">⚠️ Component Health & MTBF</h3>
+                    <span class="card-icon">🔧</span>
+                </div>
+
+                <div style="margin-bottom: 1rem;">
+                    <h4 style="font-size: 0.875rem; margin-bottom: 0.5rem;">Component Status</h4>
+                    <div id="componentStatusList" style="max-height: 300px; overflow-y: auto;"></div>
+                </div>
+
+                <div>
+                    <h4 style="font-size: 0.875rem; margin-bottom: 0.5rem;">Recent Failures</h4>
+                    <div id="failureLog" style="max-height: 200px; overflow-y: auto;"></div>
+                </div>
+            </div>
+
+            <!-- Kinematics Assessment -->
+            <div class="card" style="grid-column: span 6;">
+                <div class="card-header">
+                    <h3 class="card-title">Kinematics Assessment</h3>
+                    <span class="card-icon">📊</span>
+                </div>
+
+                <div class="metrics-grid">
+                    <div class="metric-item">
+                        <span class="metric-label">Position X</span>
+                        <span class="metric-value" id="posX">0.0 m</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Position Y</span>
+                        <span class="metric-value" id="posY">0.0 m</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Rotation</span>
+                        <span class="metric-value" id="rotation">0.0°</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Linear Velocity</span>
+                        <span class="metric-value" id="linearVel">0.0 m/s</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Angular Velocity</span>
+                        <span class="metric-value" id="angularVel">0.0 rad/s</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Acceleration</span>
+                        <span class="metric-value" id="acceleration">0.0 m/s²</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Remote Update Manager -->
+            <div class="card update-panel" style="grid-column: span 6;">
+                <div class="card-header">
+                    <h3 class="card-title">Remote Update Manager</h3>
+                    <span class="card-icon">🔄</span>
+                </div>
+
+                <div class="metric-item" style="margin-bottom: 1rem;">
+                    <span class="metric-label">Firmware Version</span>
+                    <span class="metric-value" id="firmwareVersion">v2.4.1</span>
+                </div>
+
+                <div class="input-group">
+                    <label for="updateFile">Upload Firmware Update</label>
+                    <input type="file" id="updateFile" accept=".bin,.hex,.fw">
+                </div>
+
+                <button class="btn btn-success btn-full" id="uploadUpdate">📤 Upload Update</button>
+
+                <div class="update-history">
+                    <h4 style="font-size: 0.875rem; margin-bottom: 0.5rem;">Update History</h4>
+                    <div id="updateHistoryList">
+                        <div class="update-item">
+                            <div style="font-size: 0.875rem; font-weight: 600;">v2.4.1 - Current</div>
+                            <div style="font-size: 0.75rem; color: var(--color-text-muted);">2025-11-28 14:32</div>
+                        </div>
+                        <div class="update-item">
+                            <div style="font-size: 0.875rem; font-weight: 600;">v2.4.0</div>
+                            <div style="font-size: 0.75rem; color: var(--color-text-muted);">2025-11-20 09:15</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Three.js for 3D Robot -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <!-- Chart.js for Analytics -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+    <!-- Application Scripts -->
+    <script src="robot-simulator.js"></script>
+    <script src="robot-controller.js"></script>
+    <script src="monitoring.js"></script>
+    <script src="path-logger.js"></script>
+    <script src="update-manager.js"></script>
+    <script src="analytics.js"></script>
+    <script src="fleet-manager.js"></script>
+    <script src="mission-planner.js"></script>
+    <script src="obstacle-manager.js"></script>
+
+    <!-- Production-Grade Sensors -->
+    <script src="imu-sensor.js"></script>
+    </div>
+    </div>
+
+    <!-- Temperature -->
+    <div class="metric-item">
+        <span class="metric-label">CPU Temperature</span>
+        <span class="metric-value" id="temperature">45°C</span>
+    </div>
+
+    <!-- Voltage -->
+    <div class="metric-item">
+        <span class="metric-label">Voltage</span>
+        <span class="metric-value" id="voltage">12.4V</span>
+    </div>
+
+    <!-- Cycle Counter -->
+    <div class="metric-item">
+        <span class="metric-label">Cycle Counter</span>
+        <span class="metric-value" id="cycleCounter">0</span>
+    </div>
+
+    <!-- Uptime -->
+    <div class="metric-item">
+        <span class="metric-label">Uptime</span>
+        <span class="metric-value" id="uptime">00:00:00</span>
+    </div>
+
+    <!-- Motor Status -->
+    <div class="metric-item">
+        <span class="metric-label">Motor Status</span>
+        <span class="metric-value" style="color: var(--color-accent-success);" id="motorStatus">✓
+            Operational</span>
+    </div>
+    </div>
+    </div>
+
+    <!-- Network Diagnostics Panel -->
+    <div class="card" style="grid-column: span 6;">
+        <div class="card-header">
+            <h3 class="card-title">🌐 Network Diagnostics</h3>
+            <button class="btn" onclick="networkDiagnostics.exportData()">Export</button>
+        </div>
+
+        <div style="margin-bottom: 1rem;">
+            <div class="metric-item">
+                <span class="metric-label">Status</span>
+                <span class="metric-value" id="netStatus" style="color: var(--color-accent-success);">Online</span>
+            </div>
+        </div>
+
+        <div class="metrics-grid">
+            <div class="metric-item">
+                <span class="metric-label">Latency</span>
+                <span class="metric-value" id="netLatency">-- ms</span>
+            </div>
+            <div class="metric-item">
+                <span class="metric-label">Jitter</span>
+                <span class="metric-value" id="netJitter">-- ms</span>
+            </div>
+            <div class="metric-item">
+                <span class="metric-label">Packet Loss</span>
+                <span class="metric-value" id="netPacketLoss">--%</span>
+            </div>
+            <div class="metric-item">
+                <span class="metric-label">Bandwidth</span>
+                <span class="metric-value" id="netBandwidth">-- Mbps</span>
+            </div>
+            <div class="metric-item">
+                <span class="metric-label">Download</span>
+                <span class="metric-value" id="netDownload">-- Mbps</span>
+            </div>
+            <div class="metric-item">
+                <span class="metric-label">Upload</span>
+                <span class="metric-value" id="netUpload">-- Mbps</span>
+            </div>
+            <div class="metric-item">
+                <span class="metric-label">Connection Quality</span>
+                <span class="metric-value" id="netQuality">100%</span>
+            </div>
+            <div class="metric-item">
+                <span class="metric-label">API Response</span>
+                <span class="metric-value" id="netAPIResponse">-- ms</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Component Failure & MTBF Panel -->
+    <div class="card" style="grid-column: span 6;">
+        <div class="card-header">
+            <h3 class="card-title">⚠️ Component Health & MTBF</h3>
+            <span class="card-icon">🔧</span>
+        </div>
+
+        <div style="margin-bottom: 1rem;">
+            <h4 style="font-size: 0.875rem; margin-bottom: 0.5rem;">Component Status</h4>
+            <div id="componentStatusList" style="max-height: 300px; overflow-y: auto;"></div>
+        </div>
+
+        <div>
+            <h4 style="font-size: 0.875rem; margin-bottom: 0.5rem;">Recent Failures</h4>
+            <div id="failureLog" style="max-height: 200px; overflow-y: auto;"></div>
+        </div>
+    </div>
+
+    <!-- Kinematics Assessment -->
+    <div class="card" style="grid-column: span 6;">
+        <div class="card-header">
+            <h3 class="card-title">Kinematics Assessment</h3>
+            <span class="card-icon">📊</span>
+        </div>
+
+        <div class="metrics-grid">
+            <div class="metric-item">
+                <span class="metric-label">Position X</span>
+                <span class="metric-value" id="posX">0.0 m</span>
+            </div>
+            <div class="metric-item">
+                <span class="metric-label">Position Y</span>
+                <span class="metric-value" id="posY">0.0 m</span>
+            </div>
+            <div class="metric-item">
+                <span class="metric-label">Rotation</span>
+                <span class="metric-value" id="rotation">0.0°</span>
+            </div>
+            <div class="metric-item">
+                <span class="metric-label">Linear Velocity</span>
+                <span class="metric-value" id="linearVel">0.0 m/s</span>
+            </div>
+            <div class="metric-item">
+                <span class="metric-label">Angular Velocity</span>
+                <span class="metric-value" id="angularVel">0.0 rad/s</span>
+            </div>
+            <div class="metric-item">
+                <span class="metric-label">Acceleration</span>
+                <span class="metric-value" id="acceleration">0.0 m/s²</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Remote Update Manager -->
+    <div class="card update-panel" style="grid-column: span 6;">
+        <div class="card-header">
+            <h3 class="card-title">Remote Update Manager</h3>
+            <span class="card-icon">🔄</span>
+        </div>
+
+        <div class="metric-item" style="margin-bottom: 1rem;">
+            <span class="metric-label">Firmware Version</span>
+            <span class="metric-value" id="firmwareVersion">v2.4.1</span>
+        </div>
+
+        <div class="input-group">
+            <label for="updateFile">Upload Firmware Update</label>
+            <input type="file" id="updateFile" accept=".bin,.hex,.fw">
+        </div>
+
+        <button class="btn btn-success btn-full" id="uploadUpdate">📤 Upload Update</button>
+
+        <div class="update-history">
+            <h4 style="font-size: 0.875rem; margin-bottom: 0.5rem;">Update History</h4>
+            <div id="updateHistoryList">
+                <div class="update-item">
+                    <div style="font-size: 0.875rem; font-weight: 600;">v2.4.1 - Current</div>
+                    <div style="font-size: 0.75rem; color: var(--color-text-muted);">2025-11-28 14:32</div>
+                </div>
+                <div class="update-item">
+                    <div style="font-size: 0.875rem; font-weight: 600;">v2.4.0</div>
+                    <div style="font-size: 0.75rem; color: var(--color-text-muted);">2025-11-20 09:15</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+    </div>
+
+    <!-- Three.js for 3D Robot -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <!-- Chart.js for Analytics -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+    <!-- Application Scripts -->
+    <script src="robot-simulator.js"></script>
+    <script src="robot-controller.js"></script>
+    <script src="monitoring.js"></script>
+    <script src="path-logger.js"></script>
+    <script src="update-manager.js"></script>
+    <script src="analytics.js"></script>
+    <script src="fleet-manager.js"></script>
+    <script src="mission-planner.js"></script>
+    <script src="obstacle-manager.js"></script>
+
+    <!-- Production-Grade Sensors -->
+    <script src="imu-sensor.js"></script>
+    <script src="imu-sensor.js"></script>
+    </div>
+    </div>
+
+    <!-- Temperature -->
+    <div class="metric-item">
+        <span class="metric-label">CPU Temperature</span>
+        <span class="metric-value" id="temperature">45°C</span>
+    </div>
+
+    <!-- Voltage -->
+    <div class="metric-item">
+        <span class="metric-label">Voltage</span>
+        <span class="metric-value" id="voltage">12.4V</span>
+    </div>
+
+    <!-- Cycle Counter -->
+    <div class="metric-item">
+        <span class="metric-label">Cycle Counter</span>
+        <span class="metric-value" id="cycleCounter">0</span>
+    </div>
+
+    <!-- Uptime -->
+    <div class="metric-item">
+        <span class="metric-label">Uptime</span>
+        <span class="metric-value" id="uptime">00:00:00</span>
+    </div>
+
+    <!-- Motor Status -->
+    <div class="metric-item">
+        <span class="metric-label">Motor Status</span>
+        <span class="metric-value" style="color: var(--color-accent-success);" id="motorStatus">✓
+            Operational</span>
+    </div>
+    </div>
+    </div>
+
+    <!-- Network Diagnostics Panel -->
+    <div class="card" style="grid-column: span 6;">
+        <div class="card-header">
+            <h3 class="card-title">🌐 Network Diagnostics</h3>
+            <button class="btn" onclick="networkDiagnostics.exportData()">Export</button>
+        </div>
+
+        <div style="margin-bottom: 1rem;">
+            <div class="metric-item">
+                <span class="metric-label">Status</span>
+                <span class="metric-value" id="netStatus" style="color: var(--color-accent-success);">Online</span>
+            </div>
+        </div>
+
+        <div class="metrics-grid">
+            <div class="metric-item">
+                <span class="metric-label">Latency</span>
+                <span class="metric-value" id="netLatency">-- ms</span>
+            </div>
+            <div class="metric-item">
+                <span class="metric-label">Jitter</span>
+                <span class="metric-value" id="netJitter">-- ms</span>
+            </div>
+            <div class="metric-item">
+                <span class="metric-label">Packet Loss</span>
+                <span class="metric-value" id="netPacketLoss">--%</span>
+            </div>
+            <div class="metric-item">
+                <span class="metric-label">Bandwidth</span>
+                <span class="metric-value" id="netBandwidth">-- Mbps</span>
+            </div>
+            <div class="metric-item">
+                <span class="metric-label">Download</span>
+                <span class="metric-value" id="netDownload">-- Mbps</span>
+            </div>
+            <div class="metric-item">
+                <span class="metric-label">Upload</span>
+                <span class="metric-value" id="netUpload">-- Mbps</span>
+            </div>
+            <div class="metric-item">
+                <span class="metric-label">Connection Quality</span>
+                <span class="metric-value" id="netQuality">100%</span>
+            </div>
+            <div class="metric-item">
+                <span class="metric-label">API Response</span>
+                <span class="metric-value" id="netAPIResponse">-- ms</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Component Failure & MTBF Panel -->
+    <div class="card" style="grid-column: span 6;">
+        <div class="card-header">
+            <h3 class="card-title">⚠️ Component Health & MTBF</h3>
+            <span class="card-icon">🔧</span>
+        </div>
+
+        <div style="margin-bottom: 1rem;">
+            <h4 style="font-size: 0.875rem; margin-bottom: 0.5rem;">Component Status</h4>
+            <div id="componentStatusList" style="max-height: 300px; overflow-y: auto;"></div>
+        </div>
+
+        <div>
+            <h4 style="font-size: 0.875rem; margin-bottom: 0.5rem;">Recent Failures</h4>
+            <div id="failureLog" style="max-height: 200px; overflow-y: auto;"></div>
+        </div>
+    </div>
+
+    <!-- Kinematics Assessment -->
+    <div class="card" style="grid-column: span 6;">
+        <div class="card-header">
+            <h3 class="card-title">Kinematics Assessment</h3>
+            <span class="card-icon">📊</span>
+        </div>
+
+        <div class="metrics-grid">
+            <div class="metric-item">
+                <span class="metric-label">Position X</span>
+                <span class="metric-value" id="posX">0.0 m</span>
+            </div>
+            <div class="metric-item">
+                <span class="metric-label">Position Y</span>
+                <span class="metric-value" id="posY">0.0 m</span>
+            </div>
+            <div class="metric-item">
+                <span class="metric-label">Rotation</span>
+                <span class="metric-value" id="rotation">0.0°</span>
+            </div>
+            <div class="metric-item">
+                <span class="metric-label">Linear Velocity</span>
+                <span class="metric-value" id="linearVel">0.0 m/s</span>
+            </div>
+            <div class="metric-item">
+                <span class="metric-label">Angular Velocity</span>
+                <span class="metric-value" id="angularVel">0.0 rad/s</span>
+            </div>
+            <div class="metric-item">
+                <span class="metric-label">Acceleration</span>
+                <span class="metric-value" id="acceleration">0.0 m/s²</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Remote Update Manager -->
+    <div class="card update-panel" style="grid-column: span 6;">
+        <div class="card-header">
+            <h3 class="card-title">Remote Update Manager</h3>
+            <span class="card-icon">🔄</span>
+        </div>
+
+        <div class="metric-item" style="margin-bottom: 1rem;">
+            <span class="metric-label">Firmware Version</span>
+            <span class="metric-value" id="firmwareVersion">v2.4.1</span>
+        </div>
+
+        <div class="input-group">
+            <label for="updateFile">Upload Firmware Update</label>
+            <input type="file" id="updateFile" accept=".bin,.hex,.fw">
+        </div>
+
+        <button class="btn btn-success btn-full" id="uploadUpdate">📤 Upload Update</button>
+
+        <div class="update-history">
+            <h4 style="font-size: 0.875rem; margin-bottom: 0.5rem;">Update History</h4>
+            <div id="updateHistoryList">
+                <div class="update-item">
+                    <div style="font-size: 0.875rem; font-weight: 600;">v2.4.1 - Current</div>
+                    <div style="font-size: 0.75rem; color: var(--color-text-muted);">2025-11-28 14:32</div>
+                </div>
+                <div class="update-item">
+                    <div style="font-size: 0.875rem; font-weight: 600;">v2.4.0</div>
+                    <div style="font-size: 0.75rem; color: var(--color-text-muted);">2025-11-20 09:15</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+    </div>
+
+    <!-- Three.js for 3D Robot -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <!-- Chart.js for Analytics -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+    <!-- Application Scripts -->
+    <script src="robot-simulator.js"></script>
+    <script src="robot-controller.js"></script>
+    <script src="monitoring.js"></script>
+    <script src="path-logger.js"></script>
+    <script src="update-manager.js"></script>
+    <script src="analytics.js"></script>
+    <script src="fleet-manager.js"></script>
+    <script src="mission-planner.js"></script>
+    <script src="obstacle-manager.js"></script>
+
+    <!-- Production-Grade Sensors -->
+    <script src="imu-sensor.js"></script>
+    <script src="lidar-scanner.js"></script>
+    <script src="network-diagnostics.js"></script>
+    <script src="fault-injection.js"></script>
+    <script src="alert-system.js"></script>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

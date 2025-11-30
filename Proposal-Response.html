@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proposal Response - Robot Management System</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px;
+            background: #fff;
+        }
+
+        .header {
+            border-bottom: 2px solid #0066cc;
+            padding-bottom: 20px;
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #0066cc;
+        }
+
+        h1 {
+            font-size: 28px;
+            color: #1a1a1a;
+            margin-top: 0;
+        }
+
+        h2 {
+            font-size: 22px;
+            color: #0066cc;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 5px;
+            margin-top: 30px;
+        }
+
+        h3 {
+            font-size: 18px;
+            color: #444;
+            margin-top: 25px;
+        }
+
+        h4 {
+            font-size: 16px;
+            color: #555;
+            margin-top: 20px;
+            font-weight: 600;
+        }
+
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        ul,
+        ol {
+            margin-bottom: 15px;
+            padding-left: 25px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th,
+        td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8f9fa;
+            font-weight: 600;
+            color: #0066cc;
+        }
+
+        .page-break {
+            page-break-before: always;
+        }
+
+        .highlight-box {
+            background: #f0f7ff;
+            border-left: 4px solid #0066cc;
+            padding: 15px;
+            margin: 20px 0;
+        }
+
+        .cost-table td {
+            text-align: right;
+        }
+
+        .cost-table td:first-child {
+            text-align: left;
+        }
+
+        .total-row {
+            font-weight: bold;
+            background-color: #e6f3ff;
+        }
+
+        @media print {
+            body {
+                padding: 0;
+            }
+
+            .no-print {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="no-print"
+        style="background: #e6f3ff; padding: 15px; margin-bottom: 30px; border-radius: 5px; text-align: center;">
+        <strong>🖨️ Instructions:</strong> Press <kbd>Ctrl + P</kbd> and choose "Save as PDF" to export this full
+        proposal.
+    </div>
+
+    <!-- SECTION 1: COVER LETTER -->
+    <div class="header">
+        <div class="logo">APEX ROBOTICS SOLUTIONS</div>
+        <div style="text-align: right; font-size: 14px; color: #666;">
+            Date: November 30, 2025<br>
+            Ref: PROP-RMS-2025-001
+        </div>
+    </div>
+
+    <h1>PROPOSAL FOR ROBOT MANAGEMENT SYSTEM</h1>
+
+    <p><strong>To:</strong> Project Evaluation Committee<br>
+        <strong>From:</strong> Apex Robotics Solutions<br>
+        <strong>Subject:</strong> Proposal for Production-Grade Robot Management System (RFP #RMS-2025-001)
+    </p>
+
+    <br>
+
+    <p>Dear Selection Committee,</p>
+
+    <p>Apex Robotics Solutions is pleased to submit this proposal to develop and deploy your Production-Grade Robot
+        Management System. We understand that your organization requires a robust, cloud-native platform capable of
+        real-time robot monitoring, intelligent alerting, and advanced sensor simulation without reliance on external
+        hardware.</p>
+
+    <p>Our team has reviewed your requirements extensively. We propose a solution built on a modern, high-performance
+        stack utilizing <strong>Node.js</strong> for a scalable backend and <strong>Three.js</strong> for immersive 3D
+        visualization, fully optimized for <strong>Microsoft Azure App Service</strong>. Our approach prioritizes
+        reliability, user experience, and seamless deployment.</p>
+
+    <p><strong>Why Apex Robotics?</strong></p>
+    <ul>
+        <li><strong>Proven Expertise:</strong> We have successfully deployed similar autonomous fleet management systems
+            for logistics and research sectors.</li>
+        <li><strong>Technical Excellence:</strong> Our proposed solution includes a proprietary "Intelligent Alert
+            Framework" that covers all 6 required alert types with sub-second latency.</li>
+        <li><strong>Azure Specialization:</strong> As certified Azure partners, we ensure a deployment architecture that
+            is secure, cost-effective (Basic Tier compatible), and auto-scalable.</li>
+    </ul>
+
+    <p>We are confident that our technical approach not only meets but exceeds the functional requirements outlined in
+        your RFP, particularly in the areas of collision physics and sensor fidelity. We look forward to the opportunity
+        to partner with you on this innovative project.</p>
+
+    <p>Sincerely,</p>
+    <br>
+    <p><strong>Sarah Jenkins</strong><br>
+        Chief Technology Officer<br>
+        Apex Robotics Solutions</p>
+
+    <div class="page-break"></div>
+
+    <!-- SECTION 2: TECHNICAL PROPOSAL -->
+    <div class="header">
+        <div class="logo">TECHNICAL PROPOSAL</div>
+    </div>
+
+    <h2>1. EXECUTIVE TECHNICAL SUMMARY</h2>
+    <p>Our solution is a Single Page Application (SPA) served by a lightweight Node.js/Express backend. This
+        architecture ensures rapid page loads, smooth 3D rendering (60 FPS), and real-time data updates via
+        WebSockets/polling, all while remaining stateless for easy scaling on Azure.</p>
+
+    <h2>2. SYSTEM ARCHITECTURE</h2>
+
+    <h3>2.1 High-Level Design</h3>
+    <ul>
+        <li><strong>Frontend Layer:</strong> HTML5, CSS3 (Glassmorphism), Vanilla JavaScript (ES6+). No heavy frameworks
+            (React/Angular) to minimize bundle size and maximize performance.</li>
+        <li><strong>Visualization Engine:</strong> Three.js (r128) for high-fidelity 3D robot and environment rendering.
+        </li>
+        <li><strong>Backend Layer:</strong> Node.js 18 LTS with Express.js. Handles static asset delivery, health
+            checks, and API routing.</li>
+        <li><strong>Infrastructure:</strong> Microsoft Azure App Service (Linux/Windows) with IIS integration via
+            <code>web.config</code>.</li>
+    </ul>
+
+    <h3>2.2 Core Modules</h3>
+    <div class="highlight-box">
+        <strong>1. Robot Simulator Core (<code>robot-simulator.js</code>)</strong><br>
+        A physics-based engine handling velocity, acceleration, and collision detection. Uses AABB (Axis-Aligned
+        Bounding Box) algorithms to detect impacts with obstacles and boundaries.
+    </div>
+    <div class="highlight-box">
+        <strong>2. Intelligent Alert System (<code>alert-system.js</code>)</strong><br>
+        A centralized event bus that monitors system state against defined thresholds. It implements the 6 required
+        alert types (Battery, Temp, Network, Collision Warning, Impact, Component Failure) with built-in cooldowns and
+        auto-acknowledgment logic.
+    </div>
+
+    <h2>3. FUNCTIONAL IMPLEMENTATION</h2>
+
+    <h3>3.1 Sensor Suite Simulation</h3>
+    <p>We will implement high-fidelity software sensors that mimic real hardware behavior:</p>
+    <ul>
+        <li><strong>IMU (Inertial Measurement Unit):</strong> Simulates 9-axis data (Accel/Gyro/Mag) with configurable
+            Gaussian noise to test filter robustness.</li>
+        <li><strong>Lidar 360°:</strong> Uses raycasting within the Three.js scene to generate a point cloud. Detects
+            obstacles within a 5-meter radius and feeds data to the collision avoidance system.</li>
+        <li><strong>Network Diagnostics:</strong> Measures round-trip time (RTT) to the server and calculates a
+            "Connection Health Score" (0-100%).</li>
+    </ul>
+
+    <h3>3.2 Autonomous Navigation</h3>
+    <p>The <code>mission-planner.js</code> module will enable:</p>
+    <ul>
+        <li><strong>Waypoint Navigation:</strong> Users can click on the 2D map to set path points.</li>
+        <li><strong>Path Following:</strong> A Proportional (P) controller adjusts the robot's heading to follow the
+            path smoothly.</li>
+        <li><strong>Obstacle Avoidance:</strong> If the Lidar detects an obstacle &lt; 0.5m ahead, the robot triggers an
+            "Emergency Stop" and calculates a new vector.</li>
+    </ul>
+
+    <h2>4. SECURITY & PERFORMANCE</h2>
+    <ul>
+        <li><strong>Security Headers:</strong> Implementation of Helmet-equivalent headers (X-Frame-Options,
+            X-XSS-Protection) in the Express server.</li>
+        <li><strong>Compression:</strong> Gzip compression enabled for all text assets, reducing payload size by ~70%.
+        </li>
+        <li><strong>Optimization:</strong> 3D assets optimized for web; requestAnimationFrame loop for efficient battery
+            usage on client devices.</li>
+    </ul>
+
+    <div class="page-break"></div>
+
+    <!-- SECTION 3: PROJECT PLAN -->
+    <div class="header">
+        <div class="logo">PROJECT PLAN</div>
+    </div>
+
+    <h2>1. METHODOLOGY</h2>
+    <p>We utilize an Agile/Scrum methodology with 2-week sprints. This ensures regular feedback loops and allows for
+        requirement adjustments as the project evolves.</p>
+
+    <h2>2. PROJECT TIMELINE (12 WEEKS)</h2>
+
+    <table>
+        <tr>
+            <th>Phase</th>
+            <th>Duration</th>
+            <th>Key Activities</th>
+            <th>Deliverables</th>
+        </tr>
+        <tr>
+            <td><strong>Phase 1: Discovery & Design</strong></td>
+            <td>Weeks 1-2</td>
+            <td>Requirement gathering, UI prototyping, Architecture finalization.</td>
+            <td>Design Spec, UI Mockups</td>
+        </tr>
+        <tr>
+            <td><strong>Phase 2: Core Development</strong></td>
+            <td>Weeks 3-6</td>
+            <td>Setup Node.js repo, Implement 3D Simulator, Basic Controls, Physics Engine.</td>
+            <td>Alpha Release (Driveable Robot)</td>
+        </tr>
+        <tr>
+            <td><strong>Phase 3: Advanced Features</strong></td>
+            <td>Weeks 7-9</td>
+            <td>Implement Sensor Suite (IMU, Lidar), Intelligent Alert System, Mission Planner.</td>
+            <td>Beta Release (Full Feature Set)</td>
+        </tr>
+        <tr>
+            <td><strong>Phase 4: QA & Refinement</strong></td>
+            <td>Week 10</td>
+            <td>Unit testing, Cross-browser testing, Performance tuning, Bug fixes.</td>
+            <td>Test Reports, Stable Build</td>
+        </tr>
+        <tr>
+            <td><strong>Phase 5: Deployment</strong></td>
+            <td>Weeks 11-12</td>
+            <td>Azure App Service setup, CI/CD pipeline, User Training, Handover.</td>
+            <td>Live URL, Source Code, Documentation</td>
+        </tr>
+    </table>
+
+    <h2>3. RISK MANAGEMENT</h2>
+    <ul>
+        <li><strong>Risk:</strong> Azure Deployment Configuration issues.<br><strong>Mitigation:</strong> We have
+            pre-configured <code>web.config</code> and deployment scripts tested on Basic B1 tiers.</li>
+        <li><strong>Risk:</strong> Browser Performance on low-end devices.<br><strong>Mitigation:</strong> Configurable
+            graphics settings (Low/Medium/High) in the 3D viewer.</li>
+    </ul>
+
+    <div class="page-break"></div>
+
+    <!-- SECTION 4: TEAM INFORMATION -->
+    <div class="header">
+        <div class="logo">TEAM STRUCTURE</div>
+    </div>
+
+    <h2>1. KEY PERSONNEL</h2>
+
+    <div class="highlight-box">
+        <h3>Sarah Jenkins - Project Manager & Lead Architect</h3>
+        <p><strong>Experience:</strong> 12 years in Software Engineering, 5 years in IoT/Robotics.</p>
+        <p><strong>Role:</strong> Overall project oversight, architectural decisions, client communication.</p>
+        <p><strong>Relevant Projects:</strong> "AutoWare Fleet" (Logistics), "DroneCommand" (Agriculture).</p>
+    </div>
+
+    <div class="highlight-box">
+        <h3>David Chen - Senior Frontend Engineer (Three.js Specialist)</h3>
+        <p><strong>Experience:</strong> 8 years in WebGL and Frontend Development.</p>
+        <p><strong>Role:</strong> 3D simulation development, physics engine implementation, UI/UX.</p>
+    </div>
+
+    <div class="highlight-box">
+        <h3>Michael Ross - Backend & DevOps Engineer</h3>
+        <p><strong>Experience:</strong> 6 years in Node.js and Azure Cloud Infrastructure.</p>
+        <p><strong>Role:</strong> Server setup, API development, Azure deployment, Security hardening.</p>
+    </div>
+
+    <div class="highlight-box">
+        <h3>Emily White - QA Specialist</h3>
+        <p><strong>Experience:</strong> 5 years in Automated Testing.</p>
+        <p><strong>Role:</strong> Test planning, bug tracking, cross-browser verification.</p>
+    </div>
+
+    <div class="page-break"></div>
+
+    <!-- SECTION 5: COST PROPOSAL -->
+    <div class="header">
+        <div class="logo">COST PROPOSAL</div>
+    </div>
+
+    <h2>1. COST BREAKDOWN</h2>
+    <p>The following is a fixed-price proposal based on the requirements outlined in the RFP.</p>
+
+    <table class="cost-table">
+        <tr>
+            <th>Item Description</th>
+            <th>Hours</th>
+            <th>Rate</th>
+            <th>Total Cost</th>
+        </tr>
+        <tr>
+            <td><strong>Project Management & Design</strong><br><small>Requirements, UI/UX, Architecture</small></td>
+            <td>40</td>
+            <td>$150/hr</td>
+            <td>$6,000</td>
+        </tr>
+        <tr>
+            <td><strong>Frontend Development</strong><br><small>3D Simulator, Dashboard, Sensors, Charts</small></td>
+            <td>160</td>
+            <td>$120/hr</td>
+            <td>$19,200</td>
+        </tr>
+        <tr>
+            <td><strong>Backend & Infrastructure</strong><br><small>Node.js Server, Azure Setup, Security</small></td>
+            <td>60</td>
+            <td>$130/hr</td>
+            <td>$7,800</td>
+        </tr>
+        <tr>
+            <td><strong>QA & Testing</strong><br><small>Functional, Performance, UAT</small></td>
+            <td>40</td>
+            <td>$100/hr</td>
+            <td>$4,000</td>
+        </tr>
+        <tr>
+            <td><strong>Deployment & Documentation</strong><br><small>Azure Launch, User Manuals, Handover</small></td>
+            <td>20</td>
+            <td>$120/hr</td>
+            <td>$2,400</td>
+        </tr>
+        <tr class="total-row">
+            <td colspan="3"><strong>TOTAL PROJECT COST</strong></td>
+            <td><strong>$39,400</strong></td>
+        </tr>
+    </table>
+
+    <h2>2. PAYMENT SCHEDULE</h2>
+    <ul>
+        <li><strong>30% ($11,820):</strong> Upon Contract Signing (Project Start)</li>
+        <li><strong>40% ($15,760):</strong> Upon Completion of Phase 3 (Beta Release)</li>
+        <li><strong>30% ($11,820):</strong> Upon Final Deployment and Acceptance</li>
+    </ul>
+
+    <h2>3. ONGOING MAINTENANCE (OPTIONAL)</h2>
+    <p><strong>Monthly Retainer: $1,500/month</strong></p>
+    <ul>
+        <li>Server monitoring and uptime guarantee (99.9%)</li>
+        <li>Security patches and dependency updates</li>
+        <li>Up to 5 hours of minor feature enhancements per month</li>
+    </ul>
+
+    <br><br>
+    <div style="border-top: 2px solid #333; padding-top: 20px; text-align: center;">
+        <p><strong>Proposal Valid Until:</strong> February 28, 2026</p>
+        <p><em>Apex Robotics Solutions reserves the right to adjust pricing if scope changes significantly.</em></p>
+    </div>
+
+</body>
+
+</html>
